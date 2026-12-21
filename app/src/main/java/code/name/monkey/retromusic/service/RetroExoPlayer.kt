@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -40,6 +41,10 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         val renderersFactory = DefaultRenderersFactory(context)
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         return ExoPlayer.Builder(context, renderersFactory)
+            // Player must only be accessed on the main thread; MusicService
+            // calls into playback from Dispatchers.Default, so pin the
+            // application looper and marshal every access (see runOnMain).
+            .setLooper(Looper.getMainLooper())
             .setAudioAttributes(audioAttributes, false)
             .build()
     }
@@ -50,6 +55,35 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
     // time, so track changes (auto or manual next) don't cold-start.
     private var nextUri: Uri? = null
 
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    // Cached player state, updated on the main thread via Player.Listener.
+    // Getters are called from background dispatchers (MusicService runs
+    // playSongAt/notifyChange on Dispatchers.Default), where touching the
+    // player throws "Player is accessed on the wrong thread".
+    @Volatile private var cachedIsPlaying = false
+    @Volatile private var cachedPlaybackState = Player.STATE_IDLE
+    @Volatile private var cachedDuration = -1
+    @Volatile private var cachedPosition = 0
+    @Volatile private var cachedPositionAtMs = 0L
+    @Volatile private var cachedAudioSessionId = 0
+
+    private fun runOnMain(block: () -> Unit) {
+        if (Looper.myLooper() == Looper.getMainLooper()) block()
+        else mainHandler.post(block)
+    }
+
+    /** Refresh cached state; main thread only. */
+    private fun syncCachedState() {
+        cachedIsPlaying = player.isPlaying
+        cachedPlaybackState = player.playbackState
+        cachedDuration = if (player.duration == C.TIME_UNSET) -1 else player.duration.toInt()
+        cachedPosition = player.currentPosition.toInt().coerceAtLeast(0)
+        cachedPositionAtMs = SystemClock.elapsedRealtime()
+        @OptIn(UnstableApi::class)
+        cachedAudioSessionId = player.audioSessionId
+    }
+
     /**
      * @return True if the player is ready to go, false otherwise
      */
@@ -57,7 +91,11 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         private set
 
     init {
-        player.setWakeMode(C.WAKE_MODE_LOCAL)
+        runOnMain {
+            player.setWakeMode(C.WAKE_MODE_LOCAL)
+            player.addListener(this)
+            syncCachedState()
+        }
     }
 
     /**
@@ -72,7 +110,10 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         isInitialized = false
         val mediaItem = MediaItem.fromUri(song.uri)
         try {
-            Handler(Looper.getMainLooper()).post {
+            mainHandler.post {
+                cachedDuration = -1
+                cachedPosition = 0
+                cachedPositionAtMs = SystemClock.elapsedRealtime()
                 val preloadedNext = nextUri == song.uri &&
                     player.mediaItemCount > 1 &&
                     player.currentMediaItemIndex == 0 &&
@@ -89,6 +130,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
                     player.addListener(this)
                     if (player.playbackState == Player.STATE_READY) {
                         isInitialized = true
+                        syncCachedState()
                         completion(true)
                     } else {
                         player.addListener(object : Player.Listener {
@@ -113,6 +155,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
                         if (state == Player.STATE_READY) {
                             player.removeListener(this)
                             isInitialized = true
+                            syncCachedState()
                             completion(true)
                         }
                     }
@@ -132,7 +175,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      * @param path The path of the file, or the http/rtsp URL of the stream you want to play
      */
     override fun setNextDataSource(path: Uri?) {
-        Handler(Looper.getMainLooper()).post {
+        mainHandler.post {
             if (path == null) {
                 nextUri = null
                 val current = player.currentMediaItemIndex
@@ -171,13 +214,15 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      */
     override fun start(): Boolean {
         super.start()
-        return try {
-            player.play()
-            true
-        } catch (e: IllegalStateException) {
-            e.printStackTrace()
-            false
+        runOnMain {
+            try {
+                player.play()
+                syncCachedState()
+            } catch (e: IllegalStateException) {
+                e.printStackTrace()
+            }
         }
+        return true
     }
 
     /**
@@ -185,9 +230,14 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      */
     override fun stop() {
         super.stop()
-        player.stop()
         nextUri = null
         isInitialized = false
+        cachedIsPlaying = false
+        cachedPlaybackState = Player.STATE_IDLE
+        runOnMain {
+            player.stop()
+            syncCachedState()
+        }
     }
 
     /**
@@ -195,7 +245,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      */
     override fun release() {
         stop()
-        player.release()
+        runOnMain { player.release() }
     }
 
     /**
@@ -203,19 +253,26 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      */
     override fun pause(): Boolean {
         super.pause()
-        return try {
-            player.pause()
-            true
-        } catch (e: IllegalStateException) {
-            false
+        // Freeze extrapolated position before pausing.
+        cachedPosition = position()
+        cachedPositionAtMs = SystemClock.elapsedRealtime()
+        cachedIsPlaying = false
+        runOnMain {
+            try {
+                player.pause()
+                syncCachedState()
+            } catch (e: IllegalStateException) {
+                e.printStackTrace()
+            }
         }
+        return true
     }
 
     /**
      * Checks whether the MultiPlayer is playing.
      */
     override val isPlaying: Boolean
-        get() = isInitialized && (player.isPlaying || player.playbackState == Player.STATE_ENDED)
+        get() = isInitialized && (cachedIsPlaying || cachedPlaybackState == Player.STATE_ENDED)
 
     /**
      * Gets the duration of the file.
@@ -223,13 +280,9 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      * @return The duration in milliseconds
      */
     override fun duration(): Int {
-        return if (!this.isInitialized) {
-            -1
-        } else try {
-            player.duration.toInt()
-        } catch (e: Exception) {
-            -1
-        }
+        if (!isInitialized) return -1
+        if (Looper.myLooper() == Looper.getMainLooper()) syncCachedState()
+        return cachedDuration
     }
 
     /**
@@ -238,12 +291,18 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      * @return The current position in milliseconds
      */
     override fun position(): Int {
-        return if (!this.isInitialized) {
-            -1
-        } else try {
-            player.currentPosition.toInt()
-        } catch (e: Exception) {
-            -1
+        if (!isInitialized) return -1
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            syncCachedState()
+            return cachedPosition
+        }
+        // Extrapolate from the last main-thread sync while playing.
+        return if (cachedIsPlaying) {
+            val elapsed = (SystemClock.elapsedRealtime() - cachedPositionAtMs).toInt()
+            val pos = cachedPosition + elapsed
+            if (cachedDuration > 0) pos.coerceAtMost(cachedDuration) else pos
+        } else {
+            cachedPosition
         }
     }
 
@@ -254,21 +313,28 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      * @return The offset in milliseconds from the start to seek to
      */
     override fun seek(whereto: Int, force: Boolean): Int {
-        return try {
-            player.seekTo(whereto.toLong())
-            whereto
-        } catch (e: Exception) {
-            -1
+        cachedPosition = whereto
+        cachedPositionAtMs = SystemClock.elapsedRealtime()
+        runOnMain {
+            try {
+                player.seekTo(whereto.toLong())
+                syncCachedState()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
+        return whereto
     }
 
     override fun setVolume(vol: Float): Boolean {
-        return try {
-            player.volume = vol
-            true
-        } catch (e: Exception) {
-            false
+        runOnMain {
+            try {
+                player.volume = vol
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
+        return true
     }
 
     /**
@@ -278,12 +344,15 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      */
     @OptIn(UnstableApi::class)
     override fun setAudioSessionId(sessionId: Int): Boolean {
-        return try {
-            player.audioSessionId = sessionId
-            true
-        } catch (e: Exception) {
-            false
+        cachedAudioSessionId = sessionId
+        runOnMain {
+            try {
+                player.audioSessionId = sessionId
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
+        return true
     }
 
     /**
@@ -292,10 +361,17 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      * @return The current audio session ID.
      */
     override val audioSessionId: Int
-        @OptIn(UnstableApi::class)
-        get() = player.audioSessionId
+        get() {
+            if (Looper.myLooper() == Looper.getMainLooper()) syncCachedState()
+            return cachedAudioSessionId
+        }
+
+    override fun onIsPlayingChanged(isPlaying: Boolean) {
+        syncCachedState()
+    }
 
     override fun onPlaybackStateChanged(state: Int) {
+        syncCachedState()
         if (state == Player.STATE_ENDED) {
             callbacks?.onTrackEnded()
         } else {
@@ -307,13 +383,18 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         logE(error)
         isInitialized = false
         nextUri = null
+        cachedIsPlaying = false
+        cachedPlaybackState = Player.STATE_IDLE
         player.release()
         player = createPlayer()
         player.setWakeMode(C.WAKE_MODE_LOCAL)
+        player.addListener(this)
+        syncCachedState()
         context.showToast(R.string.unplayable_file)
     }
 
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+        syncCachedState()
         if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
             callbacks?.onTrackWentToNext()
             return
@@ -323,7 +404,10 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
     override fun setCrossFadeDuration(duration: Int) {}
 
     override fun setPlaybackSpeedPitch(speed: Float, pitch: Float) {
-        player.playbackParameters = PlaybackParameters(speed, pitch)
+        runOnMain {
+            player.playbackParameters = PlaybackParameters(speed, pitch)
+            syncCachedState()
+        }
     }
 
     companion object {
