@@ -308,7 +308,6 @@ https://play.google.com/store/apps/details?id=%s</string>
     <string name="pref_summary_colored_app">Rengên paşrûyê û bişkoka kontrolê li gorî wêneya albumê ya ji dîmendera niha tê lêdan 
 têne guhertin</string>
     <string name="pref_summary_colored_app_shortcuts">Kurteyên sepanê bi rengê devokê reng dike. Her dema ku tu rengê diguherînî, ji kerema xwe vê yekê biguherîne da ku bandor bike</string>
-    <string name="pref_summary_cross_fade">Dema rawestandinê di navbera stranan de</string>
     <string name="pref_summary_desaturated_color">Li gorî rêzikên rêbernameya materyalê, divê reng di awaya tarî de têrkirî bin</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Tikandina li ser agahiyan wê niha tê lêdan li şûna dîmendera sereke nîşan bidê</string>
@@ -342,7 +341,6 @@ têne guhertin</string>
     <string name="pref_title_blurred_album_art">Berga albumê mijbarî bike</string>
     <string name="pref_title_circle_button">Bişkoka lêdana gilover nîşan bide</string>
     <string name="pref_title_colored_app">Rengê guncav</string>
-    <string name="pref_title_cross_fade">Derbasbûn (Beta)</string>
     <string name="pref_title_custom_font">Cure nivîsa Manrope bi kar bîne</string>
     <string name="pref_title_desaturated_color">Rengên têrkirî</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

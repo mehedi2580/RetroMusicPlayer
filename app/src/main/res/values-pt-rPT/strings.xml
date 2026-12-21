@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Efeito carrossel no ecrã A reproduzir. Os temas de cartões e cartões desfocados não vão funcionar</string>
     <string name="pref_summary_colored_app">As cores do fundo e dos botões mudam consoante a capa do álbum no ecrã A reproduzir</string>
     <string name="pref_summary_colored_app_shortcuts">Dá cor aos atalhos na cor de destaque. Sempre que alterar a cor, ligue/desligue para fazer efeito</string>
-    <string name="pref_summary_cross_fade">Duração da transição entre músicas</string>
     <string name="pref_summary_desaturated_color">Segundo o guia do Material Design as cores do modo escuro não devem ser saturadas</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Tocar na notificação vai mostrar o ecrã A reproduzir em vez do ecrã inicial</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Desfocar capa do álbum</string>
     <string name="pref_title_circle_button">Botão circular de reprodução</string>
     <string name="pref_title_colored_app">Cor adaptável</string>
-    <string name="pref_title_cross_fade">Crossfade (beta)</string>
     <string name="pref_title_custom_font">Utilizar tipo de letra Manrope</string>
     <string name="pref_title_desaturated_color">Cores não saturadas</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

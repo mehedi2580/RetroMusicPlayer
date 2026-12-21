@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">جلوه چرخ فلک برای آلبوم هنرمند در صفحه در حال پخش. توجه داشته باشید که تم‌های کارت و کارت تاری کار نمی‌کنند</string>
     <string name="pref_summary_colored_app">رنگ‌های پس‌زمینه و دکمه کنترل با توجه به هنر آلبوم از صفحه در حال پخش تغییر می‌کنند</string>
     <string name="pref_summary_colored_app_shortcuts">میانبرهای برنامه را با رنگ تاکیدی رنگ می کند. هر بار که رنگ را تغییر می‌دهید، لطفاً آن را تغییر دهید تا تأثیر بگذارد</string>
-    <string name="pref_summary_cross_fade">مدت زمان تقاطع بین آهنگ ها</string>
     <string name="pref_summary_desaturated_color">طبق دستورالعمل طراحی Material، خطوط در رنگ‌های حالت تاریک باید غیراشباع باشند</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">با کلیک بر روی اعلان، به جای صفحه اصلی، صفحه در حال پخش نمایش داده می شود</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">تار کردن جلد البوم</string>
     <string name="pref_title_circle_button">دکمه پخش دایره ای</string>
     <string name="pref_title_colored_app">رنگ تطبیقی</string>
-    <string name="pref_title_cross_fade">پخش بعدی قبل از اتمام فعلی (میلی ثانیه)</string>
     <string name="pref_title_custom_font">از فونت مانروپ استفاده کنید</string>
     <string name="pref_title_desaturated_color">رنگ غیر اشباع</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

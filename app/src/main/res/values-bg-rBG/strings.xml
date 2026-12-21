@@ -307,7 +307,6 @@
     <string name="pref_summary_carousel_effect">Ефект на завъртане за обложка на албум на екрана за възпроизвеждане. Ефектът не работи за темите \"Карта\" и \"Карта със замъгляване\".\"</string>
     <string name="pref_summary_colored_app">Цветът на фона и бутоните за управление се променя, за да съответства на обложката на албума от екрана за възпроизвеждане</string>
     <string name="pref_summary_colored_app_shortcuts">Преки пътища за приложения за цветове в основен цвят. Всеки път, когато промените цвят, включете го, за да влезе в сила</string>
-    <string name="pref_summary_cross_fade">Продължителност на пазуите между песните</string>
     <string name="pref_summary_desaturated_color">Според стила Material Design, в тъмен режим, цветовете трябва да са леко ненаситени</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Щракването върху известие ще покаже екрана за възпроизвеждане вместо началния екран</string>
@@ -341,7 +340,6 @@
     <string name="pref_title_blurred_album_art">Размазване на обложката на албума</string>
     <string name="pref_title_circle_button">Кръгъл бутон за възпроизвеждане</string>
     <string name="pref_title_colored_app">Адаптивен цвят</string>
-    <string name="pref_title_cross_fade">Плавно затихване (бета-версия)</string>
     <string name="pref_title_custom_font">Използвайте шрифт Manrope</string>
     <string name="pref_title_desaturated_color">Матов цвят</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

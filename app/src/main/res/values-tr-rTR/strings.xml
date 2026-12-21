@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Çalmakta olan ekranda albüm resmi için atlıkarınca efekti. Kart ve Bulanıklaştırma Kartı temalarının çalışmayacağını unutmayın</string>
     <string name="pref_summary_colored_app">Arka plan ve kontrol düğmesinin renkleri, çalmakta olan ekranda albüm resmine göre değişir</string>
     <string name="pref_summary_colored_app_shortcuts">Vurgu rengindeki uygulama kısayollarını renklendirir. Lütfen rengi her değiştirdiğinizde, etkili olması için bu düğmeyi değiştirin.</string>
-    <string name="pref_summary_cross_fade">Şarkılar arası çapraz geçiş için süre</string>
     <string name="pref_summary_desaturated_color">Karanlık modda malzeme tasarım kurallarına göre renkler doymamış olmalıdır</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Bildirime tıklamak ana ekran yerine şimdi oynatılıyor ekranını gösterecek</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Albüm kapağını bulanıklaştır</string>
     <string name="pref_title_circle_button">Dairesel oynatma düğmesi</string>
     <string name="pref_title_colored_app">Adaptif renk</string>
-    <string name="pref_title_cross_fade">Çapraz geçiş (Beta)</string>
     <string name="pref_title_custom_font">Manrope yazı tipini kullan</string>
     <string name="pref_title_desaturated_color">Doymamış renk</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

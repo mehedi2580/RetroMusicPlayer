@@ -310,7 +310,6 @@
     <string name="pref_summary_carousel_effect">Ефект каруселі для обкладинок альбомів на екрані відтворення. Теми \"Картка\" та \"Розмита картка\" не працюватимуть</string>
     <string name="pref_summary_colored_app">Тло і кольори кнопок керування міняються в залежності від обкладинки екрана відтворення</string>
     <string name="pref_summary_colored_app_shortcuts">Фарбує ярлики застосунків у акцентний колір. Кожного разу, коли ви змінюєте колір, вмикайте це, щоб зміни набрали чинності</string>
-    <string name="pref_summary_cross_fade">Тривалість переходу між піснями</string>
     <string name="pref_summary_desaturated_color">Для Material Design лінії в темному режимі мають бути ненасичені</string>
     <string name="pref_summary_disable_speaker">Вимкнути відтворення з внутрішнього динаміка</string>
     <string name="pref_summary_expand_now_playing_panel">При натисканні на сповіщення буде показано екран відтворення замість домашнього екрану</string>
@@ -344,7 +343,6 @@
     <string name="pref_title_blurred_album_art">Розмити обкладинку альбому</string>
     <string name="pref_title_circle_button">Кнопка кругового відтворення</string>
     <string name="pref_title_colored_app">Адаптивний колір</string>
-    <string name="pref_title_cross_fade">Плавний перехід (бета-версія)</string>
     <string name="pref_title_custom_font">Використовувати шрифт Manrope</string>
     <string name="pref_title_desaturated_color">Ненасичений колір</string>
     <string name="pref_title_disable_speaker">Вимкнути внутрішній динамік</string>

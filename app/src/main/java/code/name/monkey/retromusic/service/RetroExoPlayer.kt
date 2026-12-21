@@ -401,7 +401,6 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         }
     }
 
-    override fun setCrossFadeDuration(duration: Int) {}
 
     override fun setPlaybackSpeedPitch(speed: Float, pitch: Float) {
         runOnMain {

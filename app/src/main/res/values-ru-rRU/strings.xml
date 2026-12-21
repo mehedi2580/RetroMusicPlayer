@@ -310,7 +310,6 @@
     <string name="pref_summary_carousel_effect">Эффект карусели для обложек альбома на экране воспроизведения. Эффект не работает для тем \"Карточка\" и \"Карточка с размытием\"</string>
     <string name="pref_summary_colored_app">Цвет фона и кнопок управления изменяется в соответствии с обложкой альбома с экрана воспроизведения</string>
     <string name="pref_summary_colored_app_shortcuts">Окрашивает ярлыки приложения в акцентный цвет. При каждой смене цвета включайте эту опцию вновь</string>
-    <string name="pref_summary_cross_fade">Продолжительность плавного затухания между треками</string>
     <string name="pref_summary_desaturated_color">Согласно стилю Material Design, в тёмном режиме цвета должны быть немного обесцвечены</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Нажатие на уведомление будет показывать экран воспроизведения вместо домашнего экрана</string>
@@ -344,7 +343,6 @@
     <string name="pref_title_blurred_album_art">Размывать обложку альбома</string>
     <string name="pref_title_circle_button">Круглая кнопка воспроизведения</string>
     <string name="pref_title_colored_app">Адаптивный цвет</string>
-    <string name="pref_title_cross_fade">Плавное затухание (бета-версия)</string>
     <string name="pref_title_custom_font">Использовать шрифт Manrope</string>
     <string name="pref_title_desaturated_color">Тусклый цвет</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Körhinta effektus a most játszott képernyőn lévő albumborítón. Ne feledje, hogy a Kártya és a Homályosított Kártya téma nem fog működni</string>
     <string name="pref_summary_colored_app">A háttér és a vezérlőgombok színe a most játszott képernyőn megjelenő albumborító szerint változik</string>
     <string name="pref_summary_colored_app_shortcuts">Beszínezi az alkalmazás parancsikonjait a kijelölő színére. Minden alkalommal, amikor megváltoztattad a kijelölő színt, kérjük, kapcsold be ezt az opciót, hogy érvényesüljön.</string>
-    <string name="pref_summary_cross_fade">Zeneszámok közötti átfedések időtartama</string>
     <string name="pref_summary_desaturated_color">A Material Design irányelv szerint a sötét módban a színeket deszaturálni kell</string>
     <string name="pref_summary_disable_speaker">Visszajátszás kikapcsolása a beépített hangszóróból</string>
     <string name="pref_summary_expand_now_playing_panel">Az értesítésre kattintva a kezdőképernyő helyett a lejátszási képernyő jelenik meg</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Elhomályosított albumborító</string>
     <string name="pref_title_circle_button">Kerek lejátszási gomb</string>
     <string name="pref_title_colored_app">Adaptív szín</string>
-    <string name="pref_title_cross_fade">Átfedés (Béta)</string>
     <string name="pref_title_custom_font">Manrope betűtípus használata</string>
     <string name="pref_title_desaturated_color">Deszaturált szín</string>
     <string name="pref_title_disable_speaker">Beépített hangszóró kikapcsolása</string>

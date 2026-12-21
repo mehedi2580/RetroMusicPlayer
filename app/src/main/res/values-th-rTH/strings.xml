@@ -304,7 +304,6 @@
     <string name="pref_summary_carousel_effect">เปิดการใช้งาน Carousel สำหรับอัลบัมอาร์ตบนหน้าจอ Now playing (ไม่สามารถใช้งานได้กับธีม Card และ Blur Card)</string>
     <string name="pref_summary_colored_app">สีพื้นหลังและปุ่มการควบคุมจะขึ้นอยู่กับอัลบัมอาร์ตจากหน้าจอ Now playing</string>
     <string name="pref_summary_colored_app_shortcuts">การเน้นสีของทางลัดเข้าแอป (หากมีการเปลี่ยนแปลงค่าให้เลือกตรงนี้เพื่อเปิดใช้งาน)</string>
-    <string name="pref_summary_cross_fade">ระยะเวลาในการลดเสียงก่อนเปลี่ยนเพลง</string>
     <string name="pref_summary_desaturated_color">สำหรับแนวทางของ Material Design บนโหมดมืดควรลดความอิ่มตัวของสีลง</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">คลิกที่การแจ้งเตือนจะแสดงหน้าจอ Now Playing แทนที่จะแสดงหน้าแรก</string>
@@ -338,7 +337,6 @@
     <string name="pref_title_blurred_album_art">เบลอรูปปกอัลบัม</string>
     <string name="pref_title_circle_button">Circular play button</string>
     <string name="pref_title_colored_app">Adaptive color</string>
-    <string name="pref_title_cross_fade">Crossfade (Beta)</string>
     <string name="pref_title_custom_font">Use Manrope font</string>
     <string name="pref_title_desaturated_color">ลดความอิ่มตัวของสี</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Efecte carrusel per a la portada de l\'àlbum a la pantalla de la reproducció en curs. Tingueu en compte que els temes Targeta i Targeta Difuminada no funcionaran</string>
     <string name="pref_summary_colored_app">Els colors de fons i del botó de control canvien d\'acord amb la coberta de l\'àlbum a la pantalla de la reproducció en curs</string>
     <string name="pref_summary_colored_app_shortcuts">Acoloreix les dreceres de l\'aplicació amb el color del tema. Intercanvieu això cada vegada que canvieu el color perquè tingui efecte</string>
-    <string name="pref_summary_cross_fade">Durada de l\'esvaïment entre cançons</string>
     <string name="pref_summary_desaturated_color">Segons les directrius del Material Design, els colors s\'han de dessaturar en el mode fosc</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Si feu clic a la notificació, es mostrarà la pantalla de la reproducció en curs en lloc de la pantalla d\'inici</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Difumina la portada de l\'àlbum</string>
     <string name="pref_title_circle_button">Botó de reproducció circular</string>
     <string name="pref_title_colored_app">Color adaptatiu</string>
-    <string name="pref_title_cross_fade">Esvaïment creuat (Beta)</string>
     <string name="pref_title_custom_font">Utilitzeu el tipus de lletra Manrope</string>
     <string name="pref_title_desaturated_color">Color Dessaturat</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

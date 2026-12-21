@@ -307,7 +307,6 @@
     <string name="pref_summary_carousel_effect">ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿರುವ ಪರದೆಯಲ್ಲಿ ಆಲ್ಬಮ್ ಆರ್ಟ್‌ಗಾಗಿ ಏರಿಳಿಕೆ ಪರಿಣಾಮ ಇರುವುದು. ಕಾರ್ಡ್ ಮತ್ತು ಬ್ಲರ್ ಕಾರ್ಡ್ ಥೀಮ್‌ಗಳು ಕಾರ್ಯನಿರ್ವಹಿಸುವುದಿಲ್ಲ ಎಂಬುದನ್ನು ಗಮನಿಸಿ</string>
     <string name="pref_summary_colored_app">ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿರುವ ಪರದೆಯಿಂದ ಆಲ್ಬಮ್ ಕಲೆಗೆ ಅನುಗುಣವಾಗಿ ಹಿನ್ನೆಲೆ ಮತ್ತು ನಿಯಂತ್ರಣ ಬಟನ್ ಬಣ್ಣಗಳು ಬದಲಾಗುತ್ತವೆ</string>
     <string name="pref_summary_colored_app_shortcuts">ಪ್ರಧಾನ ಬಣ್ಣದಲ್ಲಿ ಅಪ್ಲಿಕೇಶನ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಬಣ್ಣಿಸುತ್ತದೆ. ಪ್ರತಿ ಬಾರಿ ನೀವು ಬಣ್ಣವನ್ನು ಬದಲಾಯಿಸಿದಾಗ ದಯವಿಟ್ಟು ಪರಿಣಾಮ ಬೀರಲು ಇದನ್ನು ಟಾಗಲ್ ಮಾಡಿ</string>
-    <string name="pref_summary_cross_fade">ಹಾಡುಗಳ ನಡುವೆ ಕ್ರಾಸ್‌ಫೇಡ್ ಮಾಡುವ ಅವಧಿ</string>
     <string name="pref_summary_desaturated_color">ಡಾರ್ಕ್ ಮೋಡ್‌ನಲ್ಲಿನ ಮೆಟೀರಿಯಲ್ ಡಿಸೈನ್ ಮಾರ್ಗಸೂಚಿಗಳ ಪ್ರಕಾರ ಡಿಸ್ಯಾಚುರೇಟೆಡ್ ಆಗಿರಬೇಕು</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">ಅಧಿಸೂಚನೆಯ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡುವುದರಿಂದ ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಬದಲಿಗೆ ಪ್ಲೇಯಿಂಗ್ ಸ್ಕ್ರೀನ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ</string>
@@ -341,7 +340,6 @@
     <string name="pref_title_blurred_album_art">ಆಲ್ಬಮ್ ಕವರ್ ಅನ್ನು ಮಸುಕುಗೊಳಿಸಿ</string>
     <string name="pref_title_circle_button">ವೃತ್ತಾಕಾರದ ಪ್ಲೇ ಬಟನ್</string>
     <string name="pref_title_colored_app">ಹೊಂದಿಕೊಳ್ಳುವ ಬಣ್ಣ</string>
-    <string name="pref_title_cross_fade">ಕ್ರಾಸ್ಫೇಡ್ (ಬೀಟಾ)</string>
     <string name="pref_title_custom_font">Manrope ಫಾಂಟ್ ಬಳಸಿ</string>
     <string name="pref_title_desaturated_color">ಅಪರ್ಯಾಪ್ತ ಬಣ್ಣ</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

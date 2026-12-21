@@ -317,7 +317,6 @@
     <string name="pref_summary_carousel_effect">التأثير الدائري لصورة الألبوم في شاشة التشغيل الآن. لاحظ أن مواضيع البطاقة و البطاقة الضبابية لن تعمل</string>
     <string name="pref_summary_colored_app">تتغير ألوان أزرار الخلفية والتحكم وفقًا لصورة الألبوم من شاشة التشغيل الآن</string>
     <string name="pref_summary_colored_app_shortcuts">تلوين اختصارات التطبيق باللون الثانوي . في كل مرة تقوم فيها بتغيير اللون ، يرجى تفعيل هذا الخيار ليتم تطبيق التغييرات</string>
-    <string name="pref_summary_cross_fade">مدة التقاطع بين الأغاني</string>
     <string name="pref_summary_desaturated_color">حسب إرشادات التصميم المادي في الوضع المظلم الألوان يجب أن تكون غير مشبعه</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">النقر على الإشعار سيظهر الآن مايتم تشغيله بدلاً من الشاشة الرئيسية لتطبيق</string>
@@ -351,7 +350,6 @@
     <string name="pref_title_blurred_album_art">تضبيب صورة الالبوم</string>
     <string name="pref_title_circle_button">زر التشغيل الدائري</string>
     <string name="pref_title_colored_app">اللون المتكيف</string>
-    <string name="pref_title_cross_fade">التلاشي (تجريبي)</string>
     <string name="pref_title_custom_font">استخدام خط مانروب</string>
     <string name="pref_title_desaturated_color">لون مفصّل</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

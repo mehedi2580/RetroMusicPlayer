@@ -60,7 +60,6 @@ import code.name.monkey.appthemehelper.util.VersionUtils
 import code.name.monkey.retromusic.ALBUM_ART_ON_LOCK_SCREEN
 import code.name.monkey.retromusic.BLURRED_ALBUM_ART
 import code.name.monkey.retromusic.BuildConfig
-import code.name.monkey.retromusic.CROSS_FADE_DURATION
 import code.name.monkey.retromusic.PLAYBACK_PITCH
 import code.name.monkey.retromusic.PLAYBACK_SPEED
 import code.name.monkey.retromusic.R
@@ -94,7 +93,6 @@ import code.name.monkey.retromusic.service.playback.Playback.PlaybackCallbacks
 import code.name.monkey.retromusic.util.MusicUtil
 import code.name.monkey.retromusic.util.MusicUtil.toggleFavorite
 import code.name.monkey.retromusic.util.PackageValidator
-import code.name.monkey.retromusic.util.PreferenceUtil.crossFadeDuration
 import code.name.monkey.retromusic.util.PreferenceUtil.isAlbumArtOnLockScreen
 import code.name.monkey.retromusic.util.PreferenceUtil.isBluetoothSpeaker
 import code.name.monkey.retromusic.util.PreferenceUtil.isBlurredAlbumArt
@@ -147,7 +145,6 @@ class MusicService : MediaBrowserServiceCompat(),
     private var mPackageValidator: PackageValidator? = null
     private val mMusicProvider = get<AutoMusicProvider>(AutoMusicProvider::class.java)
     private lateinit var storage: PersistentStorage
-    private var trackEndedByCrossfade = false
     private val serviceScope = CoroutineScope(Job() + Main)
 
     @JvmField
@@ -680,16 +677,6 @@ class MusicService : MediaBrowserServiceCompat(),
                 playbackManager.setPlaybackSpeedPitch(playbackSpeed, playbackPitch)
             }
 
-            CROSS_FADE_DURATION -> {
-                val progress = songProgressMillis
-                val wasPlaying = isPlaying
-
-                if (playbackManager.maybeSwitchToCrossFade(crossFadeDuration)) {
-                    restorePlaybackState(wasPlaying, progress)
-                } else {
-                    playbackManager.setCrossFadeDuration(crossFadeDuration)
-                }
-            }
 
             ALBUM_ART_ON_LOCK_SCREEN, BLURRED_ALBUM_ART -> updateMediaSessionMetaData(::updateMediaSessionPlaybackState)
 
@@ -744,11 +731,6 @@ class MusicService : MediaBrowserServiceCompat(),
             playNextSong(false)
         }
         releaseWakeLock()
-    }
-
-    override fun onTrackEndedWithCrossfade() {
-        trackEndedByCrossfade = true
-        onTrackEnded()
     }
 
     override fun onTrackWentToNext() {
@@ -1252,13 +1234,7 @@ class MusicService : MediaBrowserServiceCompat(),
 
     @Synchronized
     private fun openCurrent(completion: (success: Boolean) -> Unit) {
-        val force = if (!trackEndedByCrossfade) {
-            true
-        } else {
-            trackEndedByCrossfade = false
-            false
-        }
-        playbackManager.setDataSource(currentSong, force) { success ->
+        playbackManager.setDataSource(currentSong, true) { success ->
             completion(success)
         }
     }
@@ -1283,7 +1259,6 @@ class MusicService : MediaBrowserServiceCompat(),
                 }
             }
         }
-        playbackManager.setCrossFadeDuration(crossFadeDuration)
     }
 
     private fun playFromPlaylist(intent: Intent) {

@@ -16,15 +16,6 @@
         android:summary="@string/pref_summary_manage_audio_focus"
         android:title="@string/pref_title_manage_audio_focus" />
 
-    <code.name.monkey.appthemehelper.common.prefs.supportv7.ATESeekBarPreference
-        android:defaultValue="0"
-        android:key="cross_fade_duration"
-        android:layout="@layout/list_item_view_seekbar"
-        app:ateKey_pref_unit="s"
-        android:max="12"
-        android:summary="@string/pref_summary_cross_fade"
-        android:title="@string/pref_title_cross_fade"
-        app:showSeekBarValue="true" />
 
     <code.name.monkey.appthemehelper.common.prefs.supportv7.ATEPreference
         android:key="equalizer"

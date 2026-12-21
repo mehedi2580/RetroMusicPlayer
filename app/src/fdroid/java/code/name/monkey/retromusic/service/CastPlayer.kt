@@ -42,7 +42,6 @@ class CastPlayer : Playback {
 
     override fun setAudioSessionId(sessionId: Int) = true
 
-    override fun setCrossFadeDuration(duration: Int) {}
 
     override fun setPlaybackSpeedPitch(speed: Float, pitch: Float) {}
 }
