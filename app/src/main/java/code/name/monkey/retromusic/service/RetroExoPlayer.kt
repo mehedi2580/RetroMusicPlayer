@@ -74,13 +74,13 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
     }
 
     /** Refresh cached state; main thread only. */
+    @OptIn(UnstableApi::class)
     private fun syncCachedState() {
         cachedIsPlaying = player.isPlaying
         cachedPlaybackState = player.playbackState
         cachedDuration = if (player.duration == C.TIME_UNSET) -1 else player.duration.toInt()
         cachedPosition = player.currentPosition.toInt().coerceAtLeast(0)
         cachedPositionAtMs = SystemClock.elapsedRealtime()
-        @OptIn(UnstableApi::class)
         cachedAudioSessionId = player.audioSessionId
     }
 
