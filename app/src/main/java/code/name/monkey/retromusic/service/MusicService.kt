@@ -866,8 +866,21 @@ class MusicService : MediaBrowserServiceCompat(),
     fun prepareNextImpl() {
         try {
             val nextPosition = getNextPosition(false)
-            playbackManager.setNextDataSource(getSongAt(nextPosition).uri)
             this.nextPosition = nextPosition
+            if (repeatMode == REPEAT_MODE_NONE && isLastTrack) {
+                // No next track: getNextPosition() points back at the current
+                // song, and preloading it would replay it at the end.
+                playbackManager.setNextDataSource(null)
+                return
+            }
+            val nextSong = getSongAt(nextPosition)
+            playbackManager.setNextDataSource(nextSong.uri)
+            // Warm the album-art cache for the next track so the cover
+            // doesn't decode from the embedded picture on track change.
+            Glide.with(this)
+                .load(getSongModel(nextSong))
+                .songCoverOptions(nextSong)
+                .preload()
         } catch (ignored: Exception) {
         }
     }

@@ -12,6 +12,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.extensions.showToast
@@ -30,10 +31,24 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
         .build()
 
-    private var player: ExoPlayer = ExoPlayer.Builder(context)
-        .setAudioAttributes(audioAttributes, false)
-        .build()
+    private var player: ExoPlayer = createPlayer()
+
+    @OptIn(UnstableApi::class)
+    private fun createPlayer(): ExoPlayer {
+        // Extension renderers (FFmpeg) decode formats the platform
+        // MediaCodec cannot, e.g. ALAC in .m4a files.
+        val renderersFactory = DefaultRenderersFactory(context)
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+        return ExoPlayer.Builder(context, renderersFactory)
+            .setAudioAttributes(audioAttributes, false)
+            .build()
+    }
     override var callbacks: PlaybackCallbacks? = null
+
+    // Uri of the next track preloaded as the second playlist item, if any.
+    // Keeping it in the ExoPlayer playlist lets ExoPlayer prepare it ahead of
+    // time, so track changes (auto or manual next) don't cold-start.
+    private var nextUri: Uri? = null
 
     /**
      * @return True if the player is ready to go, false otherwise
@@ -58,6 +73,37 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         val mediaItem = MediaItem.fromUri(song.uri)
         try {
             Handler(Looper.getMainLooper()).post {
+                val preloadedNext = nextUri == song.uri &&
+                    player.mediaItemCount > 1 &&
+                    player.currentMediaItemIndex == 0 &&
+                    (player.playbackState == Player.STATE_READY ||
+                        player.playbackState == Player.STATE_BUFFERING)
+                if (preloadedNext) {
+                    // Requested song is already prepared as the next playlist
+                    // item: jump to it instead of cold-starting a new source.
+                    nextUri = null
+                    player.seekToNextMediaItem()
+                    player.removeMediaItem(0)
+                    player.setAudioAttributes(audioAttributes, false)
+                    player.playbackParameters = PlaybackParameters(playbackSpeed, playbackPitch)
+                    player.addListener(this)
+                    if (player.playbackState == Player.STATE_READY) {
+                        isInitialized = true
+                        completion(true)
+                    } else {
+                        player.addListener(object : Player.Listener {
+                            override fun onPlaybackStateChanged(state: Int) {
+                                if (state == Player.STATE_READY) {
+                                    player.removeListener(this)
+                                    isInitialized = true
+                                    completion(true)
+                                }
+                            }
+                        })
+                    }
+                    return@post
+                }
+                nextUri = null
                 player.setMediaItem(mediaItem)
                 player.setAudioAttributes(audioAttributes, false)
                 player.playbackParameters = PlaybackParameters(playbackSpeed, playbackPitch)
@@ -85,7 +131,40 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      *
      * @param path The path of the file, or the http/rtsp URL of the stream you want to play
      */
-    override fun setNextDataSource(path: Uri?) {}
+    override fun setNextDataSource(path: Uri?) {
+        Handler(Looper.getMainLooper()).post {
+            if (path == null) {
+                nextUri = null
+                val current = player.currentMediaItemIndex
+                if (player.mediaItemCount > current + 1) {
+                    player.removeMediaItems(current + 1, player.mediaItemCount)
+                }
+                return@post
+            }
+            // Nothing to preload onto if the player isn't prepared; the next
+            // setDataSource call cold-starts and prepareNext runs again after.
+            if (player.mediaItemCount == 0 ||
+                player.playbackState == Player.STATE_IDLE ||
+                player.playbackState == Player.STATE_ENDED
+            ) {
+                return@post
+            }
+            if (path == nextUri && player.mediaItemCount > 1) {
+                return@post // already preloaded
+            }
+            // Drop items before the current one (left over from an auto
+            // transition) and any stale next item, then preload the new next.
+            val current = player.currentMediaItemIndex
+            if (current > 0) {
+                player.removeMediaItems(0, current)
+            }
+            if (player.mediaItemCount > 1) {
+                player.removeMediaItems(1, player.mediaItemCount)
+            }
+            nextUri = path
+            player.addMediaItem(MediaItem.fromUri(path))
+        }
+    }
 
     /**
      * Starts or resumes playback.
@@ -107,6 +186,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
     override fun stop() {
         super.stop()
         player.stop()
+        nextUri = null
         isInitialized = false
     }
 
@@ -226,10 +306,9 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
     override fun onPlayerError(error: PlaybackException) {
         logE(error)
         isInitialized = false
+        nextUri = null
         player.release()
-        player = ExoPlayer.Builder(context)
-            .setAudioAttributes(audioAttributes, false)
-            .build()
+        player = createPlayer()
         player.setWakeMode(C.WAKE_MODE_LOCAL)
         context.showToast(R.string.unplayable_file)
     }
