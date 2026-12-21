@@ -881,7 +881,7 @@ class MusicService : MediaBrowserServiceCompat(),
             // doesn't decode from the embedded picture on track change.
             Glide.with(this)
                 .load(getSongModel(nextSong))
-                .songCoverOptions(nextSong)
+                .songCoverOptions(nextSong, 1024)
                 .preload()
         } catch (ignored: Exception) {
         }

@@ -243,7 +243,7 @@ class DriveModeActivity : AbsMusicServiceActivity(), Callback {
 
         Glide.with(this)
             .load(RetroGlideExtension.getSongModel(song))
-            .songCoverOptions(song)
+            .songCoverOptions(song, 1024)
             .transform(BlurTransformation.Builder(this).build())
             .into(binding.image)
     }

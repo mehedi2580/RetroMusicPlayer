@@ -122,12 +122,10 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
 
     implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.livedata.ktx)
-    implementation(libs.androidx.lifecycle.common.java8)
 
     implementation(libs.androidx.core.splashscreen)
 
@@ -143,7 +141,6 @@ dependencies {
     implementation(libs.afollestad.material.dialogs.core)
     implementation(libs.afollestad.material.dialogs.input)
     implementation(libs.afollestad.material.dialogs.color)
-    implementation(libs.afollestad.material.cab)
 
     implementation(libs.kotlinx.coroutines.android)
 
@@ -164,7 +161,6 @@ dependencies {
     implementation(libs.chrisbanes.insetter)
 
 
-    implementation(libs.org.eclipse.egit.github.core)
     implementation(libs.jaudiotagger)
     implementation(libs.slidableactivity)
     implementation(libs.material.intro)

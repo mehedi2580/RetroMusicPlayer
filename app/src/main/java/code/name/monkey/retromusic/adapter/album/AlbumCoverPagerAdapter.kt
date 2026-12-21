@@ -179,7 +179,7 @@ class AlbumCoverPagerAdapter(
         private fun loadAlbumCover(albumCover: ImageView) {
             Glide.with(this)
                 .asBitmapPalette()
-                .songCoverOptions(song)
+                .songCoverOptions(song, 1024)
                 //.checkIgnoreMediaStore()
                 .load(RetroGlideExtension.getSongModel(song))
                 .dontAnimate()

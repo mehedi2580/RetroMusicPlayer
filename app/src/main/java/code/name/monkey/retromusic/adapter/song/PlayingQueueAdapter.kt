@@ -90,8 +90,10 @@ class PlayingQueueAdapter(
     }
 
     fun setCurrent(current: Int) {
+        val previous = this.current
         this.current = current
-        notifyDataSetChanged()
+        if (previous in dataSet.indices) notifyItemChanged(previous)
+        if (current in dataSet.indices) notifyItemChanged(current)
     }
 
     private fun setAlpha(holder: SongAdapter.ViewHolder, alpha: Float) {

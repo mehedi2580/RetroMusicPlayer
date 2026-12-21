@@ -76,7 +76,7 @@ class ShareInstagramStory : AbsThemeActivity() {
         song?.let { songFinal ->
             Glide.with(this)
                 .asBitmapPalette()
-                .songCoverOptions(songFinal)
+                .songCoverOptions(songFinal, 1024)
                 .load(RetroGlideExtension.getSongModel(songFinal))
                 .into(object : RetroMusicColoredTarget(binding.image) {
                     override fun onColorReady(colors: MediaNotificationProcessor) {
