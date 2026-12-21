@@ -806,13 +806,15 @@ class MusicService : MediaBrowserServiceCompat(),
     @Synchronized
     fun openTrackAndPrepareNextAt(position: Int, completion: (success: Boolean) -> Unit) {
         this.position = position
+        // Notify UI immediately: waiting for decoder STATE_READY (slow for
+        // ALAC/FFmpeg) made title/art/color change ~1s after pressing next.
+        notifyChange(META_CHANGED)
+        notHandledMetaChangedForCurrentTrack = false
         openCurrent { success ->
             completion(success)
             if (success) {
                 prepareNextImpl()
             }
-            notifyChange(META_CHANGED)
-            notHandledMetaChangedForCurrentTrack = false
         }
     }
 
