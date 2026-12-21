@@ -304,7 +304,6 @@
     <string name="pref_summary_carousel_effect">지금 재생 중 화면에서 이전/다음 곡의 앨범 아트를 표시합니다.</string>
     <string name="pref_summary_colored_app">배경과 조작 버튼의 색상을 재생 화면의 앨범 사진에 따라 바꿉니다.</string>
     <string name="pref_summary_colored_app_shortcuts">강조 색상의 앱 바로 가기 색상을 지정합니다. 색깔을 바꿀 때마다 이 설정을 다시 켜주세요</string>
-    <string name="pref_summary_cross_fade">Duration to crossfade between songs</string>
     <string name="pref_summary_desaturated_color">As per Material Design guide lines in dark mode colors should be desaturated</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Clicking on the notification will show now playing screen instead of the home screen</string>
@@ -338,7 +337,6 @@
     <string name="pref_title_blurred_album_art">앨범 커버 블러</string>
     <string name="pref_title_circle_button">Circular play button</string>
     <string name="pref_title_colored_app">반응형 색상 지정</string>
-    <string name="pref_title_cross_fade">Crossfade (Beta)</string>
     <string name="pref_title_custom_font">Use Manrope font</string>
     <string name="pref_title_desaturated_color">Desaturated color</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

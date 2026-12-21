@@ -52,16 +52,12 @@ interface Playback {
 
     fun setAudioSessionId(sessionId: Int): Boolean
 
-    fun setCrossFadeDuration(duration: Int)
-
     fun setPlaybackSpeedPitch(speed: Float, pitch: Float)
 
     interface PlaybackCallbacks {
         fun onTrackWentToNext()
 
         fun onTrackEnded()
-
-        fun onTrackEndedWithCrossfade()
 
         fun onPlayStateChanged()
     }

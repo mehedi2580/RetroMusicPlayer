@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Efeito carrossel para a imagem do álbum na tela de reprodução. Note que os temas \"Cartão\" e \"Cartão Desfocado\" não irão funcionar</string>
     <string name="pref_summary_colored_app">As cores de fundo e do botão de controle mudam de acordo com a capa do álbum na tela de reprodução</string>
     <string name="pref_summary_colored_app_shortcuts">Colore os atalhos do aplicativo na cor de destaque. Toda vez que você mudar a cor alterne essa opção para ter efeito</string>
-    <string name="pref_summary_cross_fade">Duração de transição entre músicas</string>
     <string name="pref_summary_desaturated_color">Conforme o guia do Material Design, as cores devem ser dessaturadas no modo escuro</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Clicar na notificação irá mostrar a tela de reprodução ao invés da tela inicial</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Desfocar a capa do álbum</string>
     <string name="pref_title_circle_button">Botão de reprodução circular</string>
     <string name="pref_title_colored_app">Cor adaptável</string>
-    <string name="pref_title_cross_fade">Crossfade (Beta)</string>
     <string name="pref_title_custom_font">Usar a fonte Manrope</string>
     <string name="pref_title_desaturated_color">Cor dessaturada</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

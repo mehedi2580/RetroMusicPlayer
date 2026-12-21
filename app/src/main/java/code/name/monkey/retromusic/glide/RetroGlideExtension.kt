@@ -104,14 +104,19 @@ object RetroGlideExtension {
             .priority(Priority.LOW)
             .error(getDrawable(DEFAULT_ARTIST_IMAGE))
             .placeholder(getDrawable(DEFAULT_ARTIST_IMAGE))
-            .override(SIZE_ORIGINAL, SIZE_ORIGINAL)
+            .override(512, 512)
             .signature(createSignature(artist))
     }
 
     fun <T> RequestBuilder<T>.songCoverOptions(
-        song: Song
+        song: Song,
+        size: Int = 512
     ): RequestBuilder<T> {
-        return diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
+        // Cap decode size (embedded art can be 3000px+) and cache the decoded
+        // resource on disk; the dateModified signature invalidates stale art.
+        // Without this every track change re-decodes the full-size picture.
+        return diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+            .override(size, size)
             .error(getDrawable(DEFAULT_SONG_IMAGE))
             .placeholder(getDrawable(DEFAULT_SONG_IMAGE))
             .signature(createSignature(song))
@@ -120,14 +125,19 @@ object RetroGlideExtension {
     fun <T> RequestBuilder<T>.simpleSongCoverOptions(
         song: Song
     ): RequestBuilder<T> {
-        return diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
+        // Blur/background art: cap decode (it is blurred/downscaled anyway)
+        // and cache the decoded resource instead of re-decoding every track.
+        return diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+            .override(512, 512)
             .signature(createSignature(song))
     }
 
     fun <T> RequestBuilder<T>.albumCoverOptions(
-        song: Song
+        song: Song,
+        size: Int = 512
     ): RequestBuilder<T> {
-        return diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
+        return diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+            .override(size, size)
             .error(ContextCompat.getDrawable(getContext(), DEFAULT_ALBUM_IMAGE))
             .placeholder(ContextCompat.getDrawable(getContext(), DEFAULT_ALBUM_IMAGE))
             .signature(createSignature(song))

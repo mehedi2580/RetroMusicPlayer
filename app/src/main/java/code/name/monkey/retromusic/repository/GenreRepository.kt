@@ -128,7 +128,7 @@ class RealGenreRepository(
                 baseProjection,
                 IS_MUSIC,
                 null,
-                PreferenceUtil.songSortOrder
+                PreferenceUtil.songSortOrder + " LIMIT 1"
             )
         } catch (e: SecurityException) {
             return null

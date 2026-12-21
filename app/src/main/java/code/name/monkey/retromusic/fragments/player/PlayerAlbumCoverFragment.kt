@@ -183,7 +183,7 @@ class PlayerAlbumCoverFragment : AbsMusicServiceFragment(R.layout.fragment_playe
 
     override fun onPlayingMetaChanged() {
         if (viewPager.currentItem != MusicPlayerRemote.position) {
-            viewPager.setCurrentItem(MusicPlayerRemote.position, true)
+            viewPager.setCurrentItem(MusicPlayerRemote.position, false)
         }
         updateLyrics()
     }

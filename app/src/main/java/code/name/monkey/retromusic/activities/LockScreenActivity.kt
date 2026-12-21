@@ -139,7 +139,7 @@ class LockScreenActivity : AbsMusicServiceActivity() {
         val song = MusicPlayerRemote.currentSong
         Glide.with(this)
             .asBitmapPalette()
-            .songCoverOptions(song)
+            .songCoverOptions(song, 1024)
             .load(RetroGlideExtension.getSongModel(song))
             .dontAnimate()
             .into(object : RetroMusicColoredTarget(binding.image) {

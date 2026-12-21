@@ -39,7 +39,6 @@ import code.name.monkey.retromusic.BLURRED_ALBUM_ART
 import code.name.monkey.retromusic.CAROUSEL_EFFECT
 import code.name.monkey.retromusic.CIRCLE_PLAY_BUTTON
 import code.name.monkey.retromusic.COLORED_APP_SHORTCUTS
-import code.name.monkey.retromusic.CROSS_FADE_DURATION
 import code.name.monkey.retromusic.CUSTOM_FONT
 import code.name.monkey.retromusic.DESATURATED_COLOR
 import code.name.monkey.retromusic.ENABLE_SEARCH_PLAYLIST
@@ -803,11 +802,6 @@ object PreferenceUtil {
     val isWhiteList: Boolean
         get() = sharedPreferences.getBoolean(WHITELIST_MUSIC, false)
 
-    val crossFadeDuration
-        get() = sharedPreferences
-            .getInt(CROSS_FADE_DURATION, 0)
-
-    val isCrossfadeEnabled get() = crossFadeDuration > 0
 
     val materialYou
         get() = sharedPreferences.getBoolean(MATERIAL_YOU, VersionUtils.hasS())

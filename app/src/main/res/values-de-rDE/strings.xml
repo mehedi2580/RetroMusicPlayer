@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Karussell-Effekt für Album-Cover auf dem Wiedergabe-Bildschirm. Die Designs Karte und Weichgezeichnete Karte funktionieren nicht</string>
     <string name="pref_summary_colored_app">Farbänderung von Hintergrund und Steuerelementen basierend auf dem Album-Cover vom Wiedergabe-Bildschirm</string>
     <string name="pref_summary_colored_app_shortcuts">Färbt die App-Verknüpfungen in der Akzentfarbe. Bitte nach jeder Änderung der Akzentfarbe erneut anwenden</string>
-    <string name="pref_summary_cross_fade">Dauer der Überblendung zwischen den Titeln</string>
     <string name="pref_summary_desaturated_color">Laut Material-Design-Richtlinien sollen Farben im dunklen Design entsättigt werden</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Beim Tippen auf die Benachrichtigung wird der Wiedergabe-Bildschirm statt des Willkommensbildschirms angezeigt</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Album-Cover weichzeichnen</string>
     <string name="pref_title_circle_button">Runder Wiedergabeknopf</string>
     <string name="pref_title_colored_app">Farbanpassung</string>
-    <string name="pref_title_cross_fade">Überblenden (experimentell)</string>
     <string name="pref_title_custom_font">Manrope-Schriftart verwenden</string>
     <string name="pref_title_desaturated_color">Entsättigte Farben</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Effet carrousel pour les couvertures d\'albums sur l\'écran de lecture en cours. Veuillez noter que les thèmes Carte et Carte floutée ne fonctionneront pas</string>
     <string name="pref_summary_colored_app">La couleur du fond et les boutons de contrôle changent en fonction de l\'image de l\'album sur l\'écran de lecture en cours</string>
     <string name="pref_summary_colored_app_shortcuts">Colorie les raccourcis d\'application avec la couleur d\'accentuation. Chaque fois que vous modifiez la couleur, activez cette option pour qu\'elle soit prise en compte.</string>
-    <string name="pref_summary_cross_fade">Durée du fondu enchaîné entre les titres</string>
     <string name="pref_summary_desaturated_color">Selon les lignes directrices du Material Design, les couleurs devraient être désaturées en mode sombre</string>
     <string name="pref_summary_disable_speaker">Désactiver la lecture depuis le haut-parleur interne</string>
     <string name="pref_summary_expand_now_playing_panel">Toucher la notification affichera l\'écran de lecture en cours au lieu de l\'écran d\'accueil</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Flouter la couverture d\'album</string>
     <string name="pref_title_circle_button">Bouton de lecture circulaire</string>
     <string name="pref_title_colored_app">Couleur adaptative</string>
-    <string name="pref_title_cross_fade">Fondu enchaîné (Bêta)</string>
     <string name="pref_title_custom_font">Utiliser la police Manrope</string>
     <string name="pref_title_desaturated_color">Couleur désaturée</string>
     <string name="pref_title_disable_speaker">Désactiver le haut-parleur interne</string>

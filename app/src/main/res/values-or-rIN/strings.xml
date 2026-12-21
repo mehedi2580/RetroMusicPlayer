@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">ବର୍ତ୍ତମାନ ଚାଲୁଥିବା ସ୍କ୍ରିନ୍‌ରେ ଆଲବମ୍ ଆର୍ଟ ପାଇଁ କାରୋସେଲ ଇଫେକ୍ଟ। ଧ୍ୟାନ ଦିଅନ୍ତୁ ଯେ କାର୍ଡ ଏବଂ ବ୍ଲର୍ କାର୍ଡ ଥିମ୍ କାମ କରିବ ନାହିଁ</string>
     <string name="pref_summary_colored_app">ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ଏବଂ କଣ୍ଟ୍ରୋଲ୍ ବଟନ୍ ରଙ୍ଗ ବର୍ତ୍ତମାନ ଚାଲୁଥିବା ସ୍କ୍ରିନ୍‌ର ଆଲବମ୍ ଆର୍ଟ ଅନୁଯାୟୀ ପରିବର୍ତ୍ତନ ହୁଏ</string>
     <string name="pref_summary_colored_app_shortcuts">ଆପ୍ ସର୍ଟକଟ୍‌ଗୁଡ଼ିକୁ ଆକ୍ସେଣ୍ଟ ରଙ୍ଗରେ ରଙ୍ଗ କରେ। ପ୍ରତିଥର ଆପଣ ରଙ୍ଗ ବଦଳାଇଲେ ଏହାକୁ ପ୍ରଭାବୀ କରିବା ପାଇଁ ଟଗଲ୍ କରନ୍ତୁ</string>
-    <string name="pref_summary_cross_fade">ଗୀତଗୁଡ଼ିକ ମଧ୍ୟରେ କ୍ରସ୍‌ଫେଡ୍ କରିବାର ଅବଧି</string>
     <string name="pref_summary_desaturated_color">ମ୍ୟାଟେରିଆଲ୍ ଡିଜାଇନ୍ ଗାଇଡଲାଇନ୍ ଅନୁଯାୟୀ ଡାର୍କ ମୋଡ୍‌ରେ ରଙ୍ଗଗୁଡ଼ିକ ଡିସାଚୁରେଟେଡ୍ ହେବା ଉଚିତ୍</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">ବିଜ୍ଞପ୍ତି ଉପରେ କ୍ଲିକ୍ କଲେ ହୋମ୍ ସ୍କ୍ରିନ୍ ବଦଳରେ ବର୍ତ୍ତମାନ ଚାଲୁଥିବା ସ୍କ୍ରିନ୍ ଦେଖାଇବ</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">ଆଲବମ୍ କଭର ବ୍ଲର୍ କରନ୍ତୁ</string>
     <string name="pref_title_circle_button">ବୃତ୍ତାକାର ପ୍ଲେ ବଟନ୍</string>
     <string name="pref_title_colored_app">ଆଡାପ୍ଟିଭ୍ ରଙ୍ଗ</string>
-    <string name="pref_title_cross_fade">କ୍ରସ୍‌ଫେଡ୍ (ବିଟା)</string>
     <string name="pref_title_custom_font">ମାନରୋପ୍ ଫଣ୍ଟ୍ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="pref_title_desaturated_color">ଡିସାଚୁରେଟେଡ୍ ରଙ୍ଗ</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

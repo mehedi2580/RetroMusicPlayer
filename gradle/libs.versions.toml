@@ -10,7 +10,6 @@ customactivityoncrash = "2.4.0"
 fadingedgelayout = "1.0.0"
 google_featureDelivery_version = "2.1.0"
 gradle = "8.13.0"
-dhaval2404_imagepicker_version = "2.1"
 chrisbanes_insetter_version = "0.6.1"
 jaudiotagger = "2.3.15"
 yslibrary_keyboardvisibilityevent_version = "3.0.0-RC3"
@@ -18,18 +17,15 @@ koinAndroid = "3.5.6"
 kotlinGradlePlugin = "2.1.21"
 
 kotlinxCoroutinesAndroid = "1.10.2"
-google_play_billing_version = "7.0.0"
 fast_scroll_libraryVersion = "1.2.0"
 lifecycle_version = "2.9.1"
 okhttp3_loggingInterceptor_version = "5.0.0-alpha.16"
-afollestad_materialCab_version = "2.0.1"
 materialIntro = "2.0.0"
 mediarouter = "1.8.0"
 nanohttpd = "2.3.1"
 navigation_version = "2.9.0"
 mdc_version = "1.12.0"
 glide_version = "4.15.1"
-orgEclipseEgitGithubCore = "2.1.5"
 playServicesCastFramework = "22.1.0"
 preference_version = "1.2.1"
 appcompat_version = "1.7.1"
@@ -51,12 +47,10 @@ androidx-navigation-fragment-ktx = { module = "androidx.navigation:navigation-fr
 androidx-navigation-runtime-ktx = { module = "androidx.navigation:navigation-runtime-ktx", version.ref = "navigation_version" }
 
 #lifecycle
-androidx-lifecycle-common-java8 = { module = "androidx.lifecycle:lifecycle-common-java8", version.ref = "lifecycle_version" }
 androidx-lifecycle-livedata-ktx = { module = "androidx.lifecycle:lifecycle-livedata-ktx", version.ref = "lifecycle_version" }
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle_version" }
 
 #room
-androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room_version" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room_version" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room_version" }
 
@@ -64,7 +58,6 @@ androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref =
 google-feature-delivery = { module = "com.google.android.play:feature-delivery", version.ref = "google_featureDelivery_version" }
 google-play-services-cast-framework = { module = "com.google.android.gms:play-services-cast-framework", version.ref = "playServicesCastFramework" }
 google-play-review = { module = "com.google.android.play:review", version.ref = "google_play_review_version" }
-google-play-billing = { module = "com.android.billingclient:billing", version.ref = "google_play_billing_version" }
 
 
 #glide
@@ -82,7 +75,6 @@ koin-core = { module = "io.insert-koin:koin-core", version.ref = "koinAndroid" }
 afollestad-material-dialogs-color = { module = "com.afollestad.material-dialogs:color", version.ref = "afollestad_dialog_version" }
 afollestad-material-dialogs-core = { module = "com.afollestad.material-dialogs:core", version.ref = "afollestad_dialog_version" }
 afollestad-material-dialogs-input = { module = "com.afollestad.material-dialogs:input", version.ref = "afollestad_dialog_version" }
-afollestad-material-cab = { module = "com.afollestad:material-cab", version.ref = "afollestad_materialCab_version" }
 
 #Retrofit and apos
 retrofit-converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit_version" }
@@ -98,11 +90,9 @@ fadingedgelayout = { module = "com.github.bosphere.android-fadingedgelayout:fadi
 keyboardvisibilityevent = { module = "net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent", version.ref = "yslibrary_keyboardvisibilityevent_version" }
 jetradarmobile-android-snowfall = { module = "com.github.jetradarmobile:android-snowfall", version.ref = "jetradarmobile_androidSnowfall_version" }
 chrisbanes-insetter = { module = "dev.chrisbanes.insetter:insetter", version.ref = "chrisbanes_insetter_version" }
-org-eclipse-egit-github-core = { module = "org.eclipse.mylyn.github:org.eclipse.egit.github.core", version.ref = "orgEclipseEgitGithubCore" }
 jaudiotagger = { module = "com.github.Adonai:jaudiotagger", version.ref = "jaudiotagger" }
 slidableactivity = { module = "com.r0adkll:slidableactivity", version.ref = "slidableactivity" }
 material-intro = { module = "com.heinrichreimersoftware:material-intro", version.ref = "materialIntro" }
-dhaval2404-imagepicker = { module = "com.github.dhaval2404:imagepicker", version.ref = "dhaval2404_imagepicker_version" }
 fastscroll-library = { module = "me.zhanghai.android.fastscroll:library", version.ref = "fast_scroll_libraryVersion" }
 customactivityoncrash = { module = "cat.ereza:customactivityoncrash", version.ref = "customactivityoncrash" }
 tankery-circularSeekBar = { module = "me.tankery.lib:circularSeekBar", version.ref = "tankery_circularSeekBar_version" }
@@ -120,6 +110,7 @@ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = 
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-palette-ktx = { group = "androidx.palette", name = "palette-ktx", version = "1.0.0" }
 androidx-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version = "1.6.1" }
+media3-ffmpeg-decoder = { module = "org.jellyfin.media3:media3-ffmpeg-decoder", version = "1.6.1+2" }
 
 
 

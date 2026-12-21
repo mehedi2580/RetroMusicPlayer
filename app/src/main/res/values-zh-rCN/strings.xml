@@ -305,7 +305,6 @@
 使用时卡片和模糊卡片主题不会生效。</string>
     <string name="pref_summary_colored_app">背景及控件颜色跟随专辑封面变化</string>
     <string name="pref_summary_colored_app_shortcuts">将快捷方式颜色更改为强调色，每次颜色更改后需要切换一下该设置才能生效</string>
-    <string name="pref_summary_cross_fade">曲目间淡入淡出的时长</string>
     <string name="pref_summary_desaturated_color">根据质感设计规范，深色模式下应使用低饱和度颜色</string>
     <string name="pref_summary_disable_speaker">禁用内部扬声器播放</string>
     <string name="pref_summary_expand_now_playing_panel">点击通知将显示正在播放页，而不是主页</string>
@@ -339,7 +338,6 @@
     <string name="pref_title_blurred_album_art">模糊专辑封面</string>
     <string name="pref_title_circle_button">圆形播放按钮</string>
     <string name="pref_title_colored_app">自适应颜色</string>
-    <string name="pref_title_cross_fade">淡入淡出（测试）</string>
     <string name="pref_title_custom_font">使用 Manrope 字体</string>
     <string name="pref_title_desaturated_color">低饱和颜色</string>
     <string name="pref_title_disable_speaker">禁用内部扬声器</string>

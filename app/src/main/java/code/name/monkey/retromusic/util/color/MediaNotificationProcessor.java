@@ -32,12 +32,18 @@ import androidx.annotation.NonNull;
 import androidx.palette.graphics.Palette;
 
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import code.name.monkey.appthemehelper.util.ATHUtil;
 import code.name.monkey.appthemehelper.util.ColorUtil;
 
 /** A class the processes media notifications and extracts the right text and background colors. */
 public class MediaNotificationProcessor {
+  // Shared bounded pool: palette extraction runs per list-row bind, so
+  // spawning a raw thread each time caused thread/GC churn while scrolling.
+  private static final ExecutorService PALETTE_EXECUTOR =
+      Executors.newFixedThreadPool(2);
 
   /** The fraction below which we select the vibrant instead of the light/dark vibrant color */
   private static final float POPULATION_FRACTION_FOR_MORE_VIBRANT = 1.0f;
@@ -133,14 +139,13 @@ public class MediaNotificationProcessor {
   public void getPaletteAsync(
       final OnPaletteLoadedListener onPaletteLoadedListener, Drawable drawable) {
     this.drawable = drawable;
-    final Handler handler = new Handler();
-    new Thread(
+    final Handler handler = new Handler(android.os.Looper.getMainLooper());
+    PALETTE_EXECUTOR.execute(
             () -> {
               getMediaPalette();
               handler.post(
                       () -> onPaletteLoadedListener.onPaletteLoaded(MediaNotificationProcessor.this));
-            })
-        .start();
+            });
   }
 
   public void getPaletteAsync(OnPaletteLoadedListener onPaletteLoadedListener, Bitmap bitmap) {

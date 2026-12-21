@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Efecto carrusel para la portada del álbum en la ventana de reproducción. En los temas \"Tarjeta\" y \"Tarjeta Desenfocada\" no funcionará</string>
     <string name="pref_summary_colored_app">El fondo y los colores de los botones de control cambian según la carátula del álbum en la pantalla de reproducción</string>
     <string name="pref_summary_colored_app_shortcuts">Colorea los accesos directos de la aplicación en el color de acento. Cada vez que cambie el color por favor active esto para que tenga efecto</string>
-    <string name="pref_summary_cross_fade">Duración del cruce entre canciones</string>
     <string name="pref_summary_desaturated_color">Según las líneas de la guía Material Design en los colores del modo oscuro deben ser desaturados</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Al hacer clic en la notificación se mostrará la pantalla de reproducción en lugar de la pantalla de inicio</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Desenfocar portada del álbum</string>
     <string name="pref_title_circle_button">Botón de reproducción circular</string>
     <string name="pref_title_colored_app">Color adaptable</string>
-    <string name="pref_title_cross_fade">Transición (Beta)</string>
     <string name="pref_title_custom_font">Usar la fuente \"Manrope\"</string>
     <string name="pref_title_desaturated_color">Color desaturado</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

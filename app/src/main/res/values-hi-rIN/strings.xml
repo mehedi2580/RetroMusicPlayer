@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">नाउ प्लेइंग स्क्रीन में एल्बम आर्ट के लिए कैरोसेल प्रभाव। ध्यान दें कि कार्ड और ब्लर कार्ड थीम काम नहीं करेंगी।</string>
     <string name="pref_summary_colored_app">पृष्ठभूमि और नियंत्रण बटन के रंग नाउ प्लेइंग स्क्रीन मे एल्बम आर्ट के अनुसार बदलते हैं।</string>
     <string name="pref_summary_colored_app_shortcuts">ऐप शॉर्टकट को एक्सेंट रंग में रंगें। हर बार जब आप रंग बदलते हैं तो प्रभावी होने के लिए कृपया इसे टॉगल करें</string>
-    <string name="pref_summary_cross_fade">गानों के बीच क्रॉसफ़ेड करने की अवधि</string>
     <string name="pref_summary_desaturated_color">मटेरियल ज़ाइन दिशानिर्देशों के अनुसार डार्क मोड में रंग को असंतृप्त किया जाना चाहिए</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">नोटिफिकेशन पर क्लिक करने पर होम स्क्रीन की जगह \"नाउ प्लेइंग\" स्क्रीन दिखाई देगी</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">धुंधला एल्बम कवर</string>
     <string name="pref_title_circle_button">गोलाकार प्ले बटन</string>
     <string name="pref_title_colored_app">अनुकूलित रंग</string>
-    <string name="pref_title_cross_fade">क्रॉसफ़ेड (बीटा)</string>
     <string name="pref_title_custom_font">मैनरोप फ़ॉन्ट का प्रयोग करें</string>
     <string name="pref_title_desaturated_color">असंतृप्त रंग</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

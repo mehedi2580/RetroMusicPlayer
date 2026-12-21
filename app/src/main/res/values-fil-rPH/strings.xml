@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Carousel effect para sa album art sa screen na nagpe-play ngayon. Tandaan na ang mga tema ng Card at Blur Card ay hindi gagana</string>
     <string name="pref_summary_colored_app">Ang mga kulay ng background at control button ay nagbabago ayon sa album art mula sa screen ng nagpe-play ngayon</string>
     <string name="pref_summary_colored_app_shortcuts">Kinukulayan ang mga shortcut ng app sa kulay ng accent. Sa tuwing babaguhin mo ang kulay mangyaring i-toggle ito para magkabisa</string>
-    <string name="pref_summary_cross_fade">Duration ng crossfade sa pagitan ng mga kanta</string>
     <string name="pref_summary_desaturated_color">Alinsunod sa mga linya ng gabay sa Material Design sa dark mode na mga kulay ay dapat na desaturated</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Ang pag-click sa notification ay deretso sa nagpe-play ngayon ng screen sa halip na sa home screen</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Blur album cover</string>
     <string name="pref_title_circle_button">Circular play button</string>
     <string name="pref_title_colored_app">Adaptive na kulay</string>
-    <string name="pref_title_cross_fade">Crossfade (Beta)</string>
     <string name="pref_title_custom_font">Use Manrope font</string>
     <string name="pref_title_desaturated_color">Desaturated na kulay</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

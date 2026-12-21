@@ -305,7 +305,6 @@
     <string name="pref_summary_carousel_effect">再生中のジャケットにスライドエフェクトを適用する。この設定を適用するとカードテーマの設定は自動的にオフになります</string>
     <string name="pref_summary_colored_app">ジャケットから抽出された色が背景と再生ボタンに適用されます</string>
     <string name="pref_summary_colored_app_shortcuts">アプリのショートカットアイコンをアクセントカラーに切り替えます。アクセントカラーを変更した場合はトグルを切り替えて設定を適用してください</string>
-    <string name="pref_summary_cross_fade">曲間でクロスフェードする時間</string>
     <string name="pref_summary_desaturated_color">マテリアルデザインのガイドラインに従いダークモードで彩度の低い色を使用する</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">通知をタップすることでアプリのトップ画面ではなく、再生画面を表示するようにする</string>
@@ -339,7 +338,6 @@
     <string name="pref_title_blurred_album_art">アルバムジャケットにぼかしを適用する</string>
     <string name="pref_title_circle_button">丸い再生ボタン</string>
     <string name="pref_title_colored_app">アダプティブカラー</string>
-    <string name="pref_title_cross_fade">クロスフェード (ベータ版)</string>
     <string name="pref_title_custom_font">フォントに Manrope を使用する</string>
     <string name="pref_title_desaturated_color">彩度の低い色</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

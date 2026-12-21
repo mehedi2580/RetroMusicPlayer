@@ -60,13 +60,7 @@ class PlaybackManager(val context: Context) {
             } else {
                 openAudioEffectSession()
                 if (playbackLocation == PlaybackLocation.LOCAL) {
-                    if (playback is CrossFadePlayer) {
-                        if (!(playback as CrossFadePlayer).isCrossFading) {
-                            AudioFader.startFadeAnimator(playback!!, true)
-                        }
-                    } else {
-                        AudioFader.startFadeAnimator(playback!!, true)
-                    }
+                    AudioFader.startFadeAnimator(playback!!, true)
                 }
                 playback?.start()
             }
@@ -102,35 +96,6 @@ class PlaybackManager(val context: Context) {
 
     fun setNextDataSource(trackUri: Uri?) {
         playback?.setNextDataSource(trackUri)
-    }
-
-    fun setCrossFadeDuration(duration: Int) {
-        playback?.setCrossFadeDuration(duration)
-    }
-
-    /**
-     * @param crossFadeDuration CrossFade duration
-     * @return Whether switched playback
-     */
-    fun maybeSwitchToCrossFade(crossFadeDuration: Int): Boolean {
-        /* Switch to RetroExoPlayer if CrossFade duration is 0 and
-                Playback is not an instance of RetroExoPlayer */
-        if (playback !is RetroExoPlayer && crossFadeDuration == 0) {
-            if (playback != null) {
-                playback?.release()
-            }
-            playback = null
-            playback = RetroExoPlayer(context)
-            return true
-        } else if (playback !is CrossFadePlayer && crossFadeDuration > 0) {
-            if (playback != null) {
-                playback?.release()
-            }
-            playback = null
-            playback = CrossFadePlayer(context)
-            return true
-        }
-        return false
     }
 
     fun release() {
@@ -183,12 +148,7 @@ class PlaybackManager(val context: Context) {
     }
 
     private fun createLocalPlayback(): Playback {
-        // Set RetroExoPlayer when crossfade duration is 0 i.e. off
-        return if (PreferenceUtil.crossFadeDuration == 0) {
-            RetroExoPlayer(context)
-        } else {
-            CrossFadePlayer(context)
-        }
+        return RetroExoPlayer(context)
     }
 
     fun setPlaybackSpeedPitch(playbackSpeed: Float, playbackPitch: Float) {

@@ -304,7 +304,6 @@
     <string name="pref_summary_carousel_effect">Efek korsel untuk sampul album di layar yang sedang diputar. Perhatikan bahwa tema Kartu dan Kartu Blur tidak akan berfungsi</string>
     <string name="pref_summary_colored_app">Warna latar belakang dan tombol kontrol berubah sesuai dengan sampul album dari layar yang sedang diputar</string>
     <string name="pref_summary_colored_app_shortcuts">Warnai pintasan aplikasi dalam warna aksen. Setiap kali Anda mengubah warna, harap aktifkan ini untuk diterapkan</string>
-    <string name="pref_summary_cross_fade">Durasi crossfade antar lagu</string>
     <string name="pref_summary_desaturated_color">Desaturasi warna aksen dalam mode gelap</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Menekan notifikasi akan menampilkan layar putar sekarang daripada layar beranda</string>
@@ -338,7 +337,6 @@
     <string name="pref_title_blurred_album_art">Buramkan sampul album</string>
     <string name="pref_title_circle_button">Tombol putar melingkar</string>
     <string name="pref_title_colored_app">Warna Adaptif</string>
-    <string name="pref_title_cross_fade">Crossfade (Beta)</string>
     <string name="pref_title_custom_font">Gunakan fon Manrope</string>
     <string name="pref_title_desaturated_color">Desaturasi warna</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

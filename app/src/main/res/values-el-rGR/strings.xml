@@ -306,7 +306,6 @@
     <string name="pref_summary_carousel_effect">Εφέ καρουζέλ για το εξώφυλλο του άλμπουμ στην οθόνη αναπαραγωγής. Σημειώστε ότι τα θέματα Κάρτα και Θαμπή Κάρτα δε θα λειτουργήσουν</string>
     <string name="pref_summary_colored_app">Το φόντο και το κουμπί ελέγχου αλλάζουν σύμφωνα με το εξώφυλλο άλμπουμ</string>
     <string name="pref_summary_colored_app_shortcuts">Χρωματίζει τις συντομεύσεις εφαρμογής με το επιλεγμένο χρώμα τονισμού. Κάθε φορά που αλλάζετε το χρώμα, παρακαλούμε αλλάξτε και αυτό για να ισχύσει</string>
-    <string name="pref_summary_cross_fade">Διάρκεια crossfade μεταξύ τραγουδιών</string>
     <string name="pref_summary_desaturated_color">Σύμφωνα με τις κατευθυντήριες γραμμές του Material Design, τα χρώματα θα πρέπει να αποκορεσθούν σε σκοτεινή λειτουργία</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Κάνοντας κλικ στην ειδοποίηση θα εμφανίζεται η οθόνη αναπαραγωγής αντί της αρχικής οθόνης</string>
@@ -340,7 +339,6 @@
     <string name="pref_title_blurred_album_art">Θόλωμα εξωφύλλων άλμπουμ</string>
     <string name="pref_title_circle_button">Κυκλικό κουμπί αναπαραγωγής</string>
     <string name="pref_title_colored_app">Προσαρμοστικό χρώμα</string>
-    <string name="pref_title_cross_fade">Crossfade (Beta)</string>
     <string name="pref_title_custom_font">Χρήση γραμματοσειράς Manrope</string>
     <string name="pref_title_desaturated_color">Αποκορεσμένο χρώμα</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

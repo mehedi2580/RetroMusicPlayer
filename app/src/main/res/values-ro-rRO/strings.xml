@@ -308,7 +308,6 @@
     <string name="pref_summary_carousel_effect">Efectul carusel pentru coperţile de album în ecranul de redare. Rețineți că tema Card și Blur Card nu va funcționa</string>
     <string name="pref_summary_colored_app">Culoarea fundalului și a butonului de control se schimbă în dependență de coperta albumului din ecranul de redare</string>
     <string name="pref_summary_colored_app_shortcuts">Colorează comenzile rapide în culoarea de accent. De fiecare dată cînd schimbați culoarea, comutați această opțiune pentru effect</string>
-    <string name="pref_summary_cross_fade">Durata de intersectare între melodii</string>
     <string name="pref_summary_desaturated_color">Conform schemei folosite, Material Design, în modul întunecat, culorile ar trebui să fie mai desaturate</string>
     <string name="pref_summary_disable_speaker">Disable playback from the internal speaker</string>
     <string name="pref_summary_expand_now_playing_panel">Apăsând pe notificare se va afișa ecranul cu actuala melodia redată, în locul ecranului principal</string>
@@ -342,7 +341,6 @@
     <string name="pref_title_blurred_album_art">Spălăcește coperta albumului</string>
     <string name="pref_title_circle_button">Butonul de redare circulară</string>
     <string name="pref_title_colored_app">Culoare adaptivă</string>
-    <string name="pref_title_cross_fade">Suprapunere între piese (Beta)</string>
     <string name="pref_title_custom_font">Utilizează fontul Manrope</string>
     <string name="pref_title_desaturated_color">Culoare desaturată</string>
     <string name="pref_title_disable_speaker">Disable internal speaker</string>

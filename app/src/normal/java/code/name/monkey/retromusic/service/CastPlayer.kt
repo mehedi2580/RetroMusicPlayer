@@ -89,7 +89,6 @@ class CastPlayer(castSession: CastSession) : Playback, RemoteMediaClient.Callbac
 
     override fun setAudioSessionId(sessionId: Int) = true
 
-    override fun setCrossFadeDuration(duration: Int) {}
 
     override fun setPlaybackSpeedPitch(speed: Float, pitch: Float) {
         remoteMediaClient?.setPlaybackRate(speed.toDouble().coerceIn(0.5, 2.0))
