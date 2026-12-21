@@ -22,37 +22,9 @@ the rest is fork-only.
 
 ## What's different from upstream
 
-- **ALAC playback** — bundled the Jellyfin FFmpeg decoder extension
-  (`org.jellyfin.media3:media3-ffmpeg-decoder`, matching Media3 1.6.1) with
-  extension renderers enabled. Apple Lossless `.m4a` files (and other formats
-  the platform MediaCodec can't decode) now play with sound instead of
-  silently.
-- **Next-track preload** — the next song is prepared ahead of time in the
-  ExoPlayer playlist, so manual next and auto-advance don't cold-start the
-  extractor and decoder. Includes an end-of-queue guard so the last track
-  doesn't replay, and next-track album art is preloaded too.
-- **Instant UI on track change** — title, art, and color update immediately
-  when you press next instead of waiting for the decoder to become ready,
-  and the cover pager no longer smooth-scrolls over the old artwork.
-- **Wrong-thread crash fix** — the player is pinned to the main looper, all
-  mutators are marshaled to the main thread, and off-main getters read cached
-  playback state. Fixes `IllegalStateException: Player is accessed on the
-  wrong thread` on track change.
-- **Performance audit fixes**
-  - Album-art decode capped (512px thumbnails, 1024px player art) with disk
-    caching, instead of re-decoding full-size embedded pictures every track
-    change.
-  - Shared thread pool for palette extraction instead of a raw thread per
-    row bind.
-  - Genre cover query limited to one row; queue updates only the changed
-    rows instead of rebinding everything.
-  - Removed unused dependencies and ~500 lines of dead code; fixed inert
-    ProGuard rules.
-- **Crossfade removed** — the MediaPlayer-based crossfade player, its
-  setting, and related code are gone; playback always uses ExoPlayer (so
-  ALAC works in every mode). Play/pause audio fade is kept.
-- **CI APK builds** — GitHub Actions builds both a stable (release) and a
-  debug APK on every push, uploaded as workflow artifacts.
+This fork focuses on making Retro Music faster and more reliable than the
+original app — smoother track changes, support for more audio formats like
+ALAC, fewer crashes, and a leaner codebase with unused features removed.
 
 ## Download / build
 
